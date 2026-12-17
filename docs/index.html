@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeekTrace · 零售经营周报</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><strong><svg width="30" height="25" viewBox="0 0 30 25" aria-hidden="true"><path d="M1 5L8 20L15 5L22 20L29 5" stroke="#6bf8cd" fill="none" stroke-width="3.4"/></svg>WeekTrace</strong><span>RETAIL ANALYTICS</span><a href="https://github.com/Cocoi-say/WeekTrace">GitHub ↗</a></div></header>
+<main class="wrap">
+<div class="heading"><div><small>ONLINE RETAIL &nbsp; / &nbsp; 2010–11</small><h1>零售经营周报</h1></div>
+<nav><select id="region" aria-label="市场"><option value="All">所有市场</option><option value="UK">英国</option><option value="Other">英国以外</option></select>
+<select id="week" aria-label="周一日期"></select><button id="download">↓ 导出 CSV</button></nav></div>
+<div id="kpis"></div>
+<div class="grid">
+<section><div class="row"><h2>销售趋势</h2><div class="legend"><i></i>销售额 <i></i>净额</div></div>
+<div id="chart"></div><div class="row muted"><span>单位为千英镑，选择图中任意周查看详情</span><button id="reset">回到案例周</button></div></section>
+<article aria-live="polite" id="summary"></article>
+</div>
+<div class="grid">
+<section><h2>哪些商品影响了净额？</h2>
+<div class="table"><table><thead><tr><th>商品编码</th><th>本周销售 £</th><th>本周取消 £</th><th>上周净额 £</th><th>净额变化 £</th></tr></thead><tbody id="items"></tbody></table></div>
+<p class="muted" id="note"></p></section>
+<section><h2>回购买家</h2><div id="customers"></div></section>
+</div>
+<details><summary>查看口径与核查步骤</summary>
+<p>选项日期为周一。仅保留数据时间范围内完整的周一至周日，空周断线，下一周暂停环比。记录天数少时先核查节假日与数据完整性。</p>
+<p>商品编码前五位为数字且单价为正。正数量的非 C 开头发票计销售，负数量的 C 开头发票按发生周记取消。净额等于销售额减取消额，不能直接当作财务收入。每行金额四舍五入到便士。订单按销售发票号去重。</p>
+<p>回购买家在同一市场范围内更早的周有过正向购买，只统计可识别买家。历史开始前的购买不可见，无法推断真实新客人数。回购占比不同于固定 cohort 的留存率。</p>
+<p>周报先检查记录天数和非标准编码，再看环比及商品贡献。核实大额冲销是否对应原单后再调整选品或活动。<a href="https://github.com/Cocoi-say/WeekTrace/blob/main/ANALYSIS.md">阅读案例与复核 SQL ↗</a></p></details>
+<footer>数据经筛选与汇总，来源为 D. Chen (2015), <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; / &nbsp; Cocoi-say</footer>
+</main>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
